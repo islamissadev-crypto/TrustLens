@@ -2,25 +2,41 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --muted: #526071;
+  --brand: #0b56a4;
+  --brand-hover: #094787;
+  --brand-soft: #eaf2fb;
+  --border: #dce3ec;
+  --input-border: #d5dce6;
+  --danger: #b91c1c;
+  --danger-solid: #a61b2b;
+  --danger-bg: #fdecec;
+  --warning: #92400e;
+  --warning-bg: #fef3d6;
+  --safe: #166534;
+  --safe-bg: #e6f4ec;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), var(--font-arabic), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+@keyframes trustlens-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-trustlens-spin {
+  animation: trustlens-spin 1.15s linear infinite;
 }
