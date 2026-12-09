@@ -26,7 +26,7 @@ function VerifyEmailContent() {
       type: "signup",
       email,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?type=signup`,
+        emailRedirectTo: `${window.location.origin}/api/auth/callback?type=signup`,
       },
     });
     setResending(false);

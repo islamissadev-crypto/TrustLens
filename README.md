@@ -1,8 +1,17 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TrustLens
+
+TrustLens helps you assess the safety of links.
+
+Visit the live site: [trustlens.islamissa-dev.workers.dev](https://trustlens.islamissa-dev.workers.dev)
+
+For Supabase Auth, add both callback URLs to the allowed Redirect URLs:
+
+- `https://trustlens.islamissa-dev.workers.dev/auth/callback` for Google OAuth.
+- `https://trustlens.islamissa-dev.workers.dev/api/auth/callback` for email verification and password recovery.
 
 ## Getting Started
 
-First, run the development server:
+To run the project locally, start the development server:
 
 ```bash
 npm run dev
@@ -14,11 +23,7 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then open [http://localhost:3000](http://localhost:3000).
 
 ## Learn More
 
