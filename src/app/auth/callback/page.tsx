@@ -1,56 +1,61 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 function AuthCallbackHandler() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const supabase = getSupabaseBrowserClient();
   const [errorText, setErrorText] = useState<string | null>(null);
+  const started = useRef(false);
 
   useEffect(() => {
-    let active = true;
+    if (started.current) return;
+    started.current = true;
+
+    const code = searchParams.get("code");
+    const type = searchParams.get("type");
+    const next = searchParams.get("next") || "/scan";
+    const errorDesc = searchParams.get("error_description");
 
     async function completeAuth() {
-      const code = searchParams.get("code");
-      const type = searchParams.get("type");
-      const next = searchParams.get("next") || "/scan";
-      const errorDesc = searchParams.get("error_description");
-
       if (errorDesc) {
-        if (active) setErrorText(errorDesc);
+        setErrorText(errorDesc);
         return;
       }
 
       if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
         if (error) {
-          if (active) setErrorText(error.message);
+          setErrorText(error.message);
           return;
         }
       } else {
-        await supabase.auth.getSession();
+        const { error } = await supabase.auth.getSession();
+        if (error) {
+          setErrorText(error.message);
+          return;
+        }
       }
 
-      if (!active) return;
-
-      if (type === "recovery") {
-        router.replace("/reset-password");
-      } else if (type === "signup") {
-        router.replace("/email-verified");
-      } else {
-        router.replace(next);
-      }
+      const destination =
+        type === "recovery"
+          ? "/reset-password"
+          : type === "signup"
+            ? "/email-verified"
+            : next;
+      const target = new URL(destination, window.location.origin);
+      window.location.replace(
+        target.origin === window.location.origin
+          ? target.href
+          : new URL("/scan", window.location.origin).href
+      );
     }
 
     void completeAuth();
-    return () => {
-      active = false;
-    };
-  }, [router, searchParams, supabase]);
+  }, [searchParams, supabase]);
 
   return (
     <main className="mx-auto flex w-full max-w-[420px] flex-1 flex-col items-center justify-center px-5 py-12 text-center">
