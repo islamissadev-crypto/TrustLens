@@ -17,6 +17,10 @@ export function getSupabaseBrowserClient(): SupabaseClient {
     );
   }
 
-  browserClient = createBrowserClient(url, key);
+  browserClient = createBrowserClient(url, key, {
+    auth: {
+      detectSessionInUrl: false,
+    },
+  });
   return browserClient;
 }
